@@ -1,0 +1,111 @@
+[
+  {
+    "model": "loja.categoria",
+    "pk": 1,
+    "fields": {
+      "nome": "Jogos",
+      "slug": "jogos"
+    }
+  },
+  {
+    "model": "loja.categoria",
+    "pk": 2,
+    "fields": {
+      "nome": "Consoles",
+      "slug": "consoles"
+    }
+  },
+  {
+    "model": "loja.categoria",
+    "pk": 3,
+    "fields": {
+      "nome": "Acessórios",
+      "slug": "acessorios"
+    }
+  },
+
+  {
+    "model": "loja.produto",
+    "pk": 1,
+    "fields": {
+      "nome": "God of War Ragnar\u00f6k",
+      "tipo": "jogo",
+      "descricao": "Aventura de a\u00e7\u00e3o exclusiva para PlayStation, com Kratos e Atreus enfrentando o fim dos tempos.",
+      "preco": "299.90",
+      "estoque": 10,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=God+of+War+Ragnarok",
+      "ativo": true,
+      "categoria": 1
+    }
+  },
+  {
+    "model": "loja.produto",
+    "pk": 2,
+    "fields": {
+      "nome": "EA Sports FC 25",
+      "tipo": "jogo",
+      "descricao": "Simulador de futebol da EA, sucessor da franquia FIFA, com modo carreira e online.",
+      "preco": "279.90",
+      "estoque": 15,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=EA+Sports+FC+25",
+      "ativo": true,
+      "categoria": 1
+    }
+  },
+  {
+    "model": "loja.produto",
+    "pk": 3,
+    "fields": {
+      "nome": "Forza Horizon 5",
+      "tipo": "jogo",
+      "descricao": "Jogo de corrida em mundo aberto exclusivo para Xbox e PC, ambientado no M\u00e9xico.",
+      "preco": "249.90",
+      "estoque": 12,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=Forza+Horizon+5",
+      "ativo": true,
+      "categoria": 1
+    }
+  },
+  {
+    "model": "loja.produto",
+    "pk": 4,
+    "fields": {
+      "nome": "PlayStation 5 Slim",
+      "tipo": "console",
+      "descricao": "Console de nova gera\u00e7\u00e3o da Sony com SSD ultrarr\u00e1pido e suporte a jogos em 4K.",
+      "preco": "3999.90",
+      "estoque": 5,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=PlayStation+5+Slim",
+      "ativo": true,
+      "categoria": 2
+    }
+  },
+  {
+    "model": "loja.produto",
+    "pk": 5,
+    "fields": {
+      "nome": "Xbox Series X",
+      "tipo": "console",
+      "descricao": "Console da Microsoft com foco em desempenho, rodando jogos em at\u00e9 4K/120fps.",
+      "preco": "3799.90",
+      "estoque": 4,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=Xbox+Series+X",
+      "ativo": true,
+      "categoria": 2
+    }
+  },
+  {
+    "model": "loja.produto",
+    "pk": 6,
+    "fields": {
+      "nome": "Nintendo Switch OLED",
+      "tipo": "console",
+      "descricao": "Vers\u00e3o do Switch com tela OLED, ideal para jogar tanto no modo port\u00e1til quanto na TV.",
+      "preco": "2599.90",
+      "estoque": 6,
+      "imagem_url": "https://via.placeholder.com/600x400.png?text=Nintendo+Switch+OLED",
+      "ativo": true,
+      "categoria": 2
+    }
+  }
+]

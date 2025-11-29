@@ -1,0 +1,67 @@
+<!-- Página de detalhes de um produto específico.
+     Exibe informações completas e botão para adicionar ao carrinho. -->
+{% extends "loja/base.html" %}
+
+{% block title %}{{ produto.nome }} - GameStore{% endblock %}
+
+{% block content %}
+
+<div class="grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-start">
+
+  <div class="rounded-2xl bg-white/90 dark:bg-black/40 border border-gray-200/60 dark:border-white/10 overflow-hidden">
+    {% if produto.imagem_url %}
+      <img src="{{ produto.imagem_url }}" alt="{{ produto.nome }}"
+           class="w-full max-h-[420px] object-cover">
+    {% else %}
+      <div class="h-[260px] flex items-center justify-center text-sm text-gray-500">
+        Produto sem imagem cadastrada
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="space-y-4">
+    <p class="text-xs uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
+      {{ produto.get_tipo_display }} • {{ produto.categoria.nome }}
+    </p>
+
+    <h1 class="text-2xl font-bold leading-tight">
+      {{ produto.nome }}
+    </h1>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300">
+      {{ produto.descricao|default:"Sem descrição cadastrada." }}
+    </p>
+
+    <div class="flex items-baseline gap-4">
+      <span class="text-2xl font-extrabold text-primary">
+        R$ {{ produto.preco }}
+      </span>
+      <span class="text-xs text-gray-500">
+        Estoque disponível: {{ produto.estoque }}
+      </span>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <form action="{% url 'adicionar_carrinho' produto.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
+          <span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+          Adicionar ao carrinho
+        </button>
+      </form>
+
+      <a href="{% url 'ver_carrinho' %}"
+         class="inline-flex items-center justify-center gap-2 rounded-full border border-gray-300/70 dark:border-white/20 px-4 py-2 text-sm">
+        <span class="material-symbols-outlined text-sm">shopping_cart</span>
+        Ver carrinho
+      </a>
+
+      <a href="{% url 'lista_produtos' %}" class="text-sm text-primary underline">
+        Voltar ao catálogo
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

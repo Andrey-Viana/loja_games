@@ -1,0 +1,41 @@
+<!-- Página de confirmação do pedido.
+     Mostra um resumo do pedido finalizado para o cliente. -->
+{% extends "loja/base.html" %}
+
+{% block title %}Pedido confirmado - GameStore{% endblock %}
+
+{% block content %}
+
+<div class="max-w-md mx-auto text-center space-y-4">
+  <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500">
+    <span class="material-symbols-outlined text-4xl">check_circle</span>
+  </div>
+
+  <h1 class="text-xl font-bold">
+    Pedido confirmado!
+  </h1>
+
+  <p class="text-sm text-gray-600 dark:text-gray-300">
+    Obrigado, {{ pedido.nome_cliente }}. Seu pedido foi registrado com sucesso.
+  </p>
+
+  <p class="text-sm">
+    Número do pedido:
+    <strong>#{{ pedido.id }}</strong>
+  </p>
+
+  <p class="text-sm">
+    Valor total:
+    <strong>R$ {{ pedido.total_geral }}</strong>
+  </p>
+
+  <div class="pt-2">
+    <a href="{% url 'lista_produtos' %}"
+       class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
+      <span class="material-symbols-outlined text-sm">storefront</span>
+      Voltar à loja
+    </a>
+  </div>
+</div>
+
+{% endblock %}

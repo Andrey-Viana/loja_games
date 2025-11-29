@@ -1,0 +1,110 @@
+<!-- Página do carrinho de compras.
+     Lista os itens adicionados, permite alterar quantidades e exibe o total. -->
+{% extends "loja/base.html" %}
+
+{% block title %}Carrinho - GameStore{% endblock %}
+
+{% block content %}
+
+<h1 class="text-xl font-bold mb-4">Carrinho de compras</h1>
+
+<a href="{% url 'lista_produtos' %}" class="text-sm text-primary underline">
+  ← Continuar comprando
+</a>
+
+{% if not itens %}
+  <p class="mt-6 text-sm text-gray-600">
+    Seu carrinho está vazio.
+  </p>
+{% else %}
+
+  <form method="post" class="mt-4 space-y-4">
+    {% csrf_token %}
+
+    <div class="overflow-x-auto rounded-2xl border border-gray-200/70 dark:border-white/10 bg-white/80 dark:bg-black/40">
+      <table class="min-w-full text-sm">
+        <thead class="text-left bg-gray-50/80 dark:bg-white/5">
+          <tr>
+            <th class="px-4 py-3">Produto</th>
+            <th class="px-4 py-3">Qtd.</th>
+            <th class="px-4 py-3">Preço unitário</th>
+            <th class="px-4 py-3">Subtotal</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in itens %}
+          <tr class="border-t border-gray-100 dark:border-white/5">
+            <td class="px-4 py-3">
+              {{ item.produto.nome }}
+            </td>
+            <td class="px-4 py-3">
+              <input type="number"
+                     name="qtd_{{ item.produto.id }}"
+                     value="{{ item.quantidade }}"
+                     min="1"
+                     class="w-16 text-sm rounded-lg border-gray-300">
+            </td>
+            <td class="px-4 py-3">
+              R$ {{ item.produto.preco }}
+            </td>
+            <td class="px-4 py-3">
+              R$ {{ item.subtotal }}
+            </td>
+            <td class="px-4 py-3 text-right">
+              <a href="{% url 'remover_item_carrinho' item.produto.id %}"
+                 class="text-xs text-red-500 hover:underline">
+                Remover
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <p class="text-sm">
+          Total dos itens:
+          <strong>R$ {{ total_itens }}</strong>
+        </p>
+        {% if frete.descricao %}
+          <p class="text-sm">
+            Frete: {{ frete.descricao }} –
+            <strong>R$ {{ frete.valor }}</strong>
+          </p>
+        {% endif %}
+        <p class="text-sm mt-1">
+          Total geral:
+          <strong>R$ {{ total_geral }}</strong>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-sm block">
+          CEP para cálculo do frete:
+          <input type="text" name="cep"
+                 value="{{ frete.cep|default:'' }}"
+                 class="mt-1 w-40 rounded-lg border-gray-300 text-sm">
+        </label>
+
+        <button type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
+          Atualizar carrinho / Calcular frete
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-6">
+    <a href="{% url 'checkout' %}"
+       class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-600">
+      <span class="material-symbols-outlined text-sm">check_circle</span>
+      Finalizar pedido
+    </a>
+  </div>
+
+{% endif %}
+
+{% endblock %}

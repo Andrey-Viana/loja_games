@@ -1,0 +1,76 @@
+<!-- Página de checkout.
+     Coleta dados do cliente, mostra resumo do pedido e cálculo de frete. -->
+{% extends "loja/base.html" %}
+
+{% block title %}Finalizar pedido - GameStore{% endblock %}
+
+{% block content %}
+
+<h1 class="text-xl font-bold mb-4">Finalizar pedido</h1>
+
+<a href="{% url 'ver_carrinho' %}" class="text-sm text-primary underline">
+  ← Voltar ao carrinho
+</a>
+
+{% if carrinho_vazio %}
+  <p class="mt-6 text-sm text-gray-600">
+    Seu carrinho está vazio. Adicione itens antes de finalizar o pedido.
+  </p>
+  <p class="mt-2">
+    <a href="{% url 'lista_produtos' %}" class="text-sm text-primary underline">
+      Ir para o catálogo
+    </a>
+  </p>
+{% else %}
+
+  {% if erro %}
+    <p class="mt-4 text-sm text-red-600">
+      {{ erro }}
+    </p>
+  {% endif %}
+
+  <form method="post" class="mt-4 max-w-lg space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">
+        Nome completo
+      </label>
+      <input type="text" name="nome"
+             class="w-full rounded-lg border-gray-300 text-sm">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">
+        E-mail
+      </label>
+      <input type="email" name="email"
+             class="w-full rounded-lg border-gray-300 text-sm">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">
+        CEP
+      </label>
+      <input type="text" name="cep"
+             class="w-full rounded-lg border-gray-300 text-sm">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">
+        Endereço completo
+      </label>
+      <input type="text" name="endereco"
+             class="w-full rounded-lg border-gray-300 text-sm">
+    </div>
+
+    <button type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
+      <span class="material-symbols-outlined text-sm">check_circle</span>
+      Confirmar pedido
+    </button>
+  </form>
+
+{% endif %}
+
+{% endblock %}
